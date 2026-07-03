@@ -1,0 +1,88 @@
+# Configuração do Sotaquezinho LLM
+
+model:
+  # Arquitetura do modelo
+  vocab_size: 50000
+  d_model: 512          # Dimensão do modelo
+  num_heads: 8          # Número de cabeças de atenção
+  num_layers: 6         # Número de camadas do transformer
+  d_ff: 2048           # Dimensão da feed-forward network
+  max_seq_length: 512   # Comprimento máximo da sequência
+  dropout: 0.1          # Taxa de dropout
+  
+  # Embeddings
+  pad_token_id: 0
+  bos_token_id: 1
+  eos_token_id: 2
+  unk_token_id: 3
+
+training:
+  # Hiperparâmetros de treinamento
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  epochs: 10
+  warmup_steps: 4000
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  
+  # Otimizador
+  optimizer: "adamw"
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 1e-8
+  
+  # Scheduler
+  scheduler: "linear_warmup"
+  
+  # Checkpointing
+  save_steps: 1000
+  eval_steps: 500
+  logging_steps: 100
+  save_total_limit: 3
+
+data:
+  # Caminhos dos dados
+  train_file: "data/corpus_pt.txt"
+  valid_file: "data/valid_pt.txt"
+  vocab_file: "data/vocab.json"
+  
+  # Pré-processamento
+  max_length: 512
+  stride: 128
+  lowercase: false
+  remove_accents: false
+
+inference:
+  # Parâmetros de geração
+  max_new_tokens: 200
+  temperature: 0.8
+  top_k: 50
+  top_p: 0.95
+  repetition_penalty: 1.2
+  do_sample: true
+  num_beams: 1
+
+paths:
+  # Diretórios
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  output_dir: "outputs"
+  cache_dir: "cache"
+
+logging:
+  # Configuração de logs
+  level: "INFO"
+  use_tensorboard: true
+  use_wandb: false
+  wandb_project: "sotaquezinho"
+  wandb_entity: null
+
+device:
+  # Configuração de dispositivo
+  use_cuda: true
+  cuda_device: 0
+  mixed_precision: true
+  num_workers: 4
+
+# Made with Bob
